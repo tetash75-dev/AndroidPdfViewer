@@ -4,14 +4,14 @@ ext {
     bintrayRepo = 'maven'
     bintrayName = 'android-pdf-viewer'
 
-    publishedGroupId = 'com.github.barteksc'
+    publishedGroupId = 'com.tetash'
     libraryName = 'AndroidPdfViewer'
     artifact = 'android-pdf-viewer'
 
     libraryDescription = 'Android view for displaying PDFs rendered with PdfiumAndroid'
 
-    siteUrl = 'https://github.com/barteksc/AndroidPdfViewer'
-    gitUrl = 'https://github.com/barteksc/AndroidPdfViewer.git'
+    siteUrl = 'https://github.com/tetash75-dev/AndroidPdfViewer'
+    gitUrl = 'https://github.com/tetash75-dev/AndroidPdfViewer.git'
 
     libraryVersion = '3.2.0-beta.1'
 
@@ -25,7 +25,7 @@ ext {
 }
 
 android {
-    namespace 'com.github.barteksc.pdfviewer'
+    namespace 'com.tetash.pdfviewer'
     compileSdkVersion 36
 
     defaultConfig {

@@ -1,3 +1,30 @@
+# Android PdfViewer (tetash75-dev fork)
+
+A fork of [AndroidPdfViewer](https://github.com/DImuthuUpe/AndroidPdfViewer) with sharper scanned books and
+a reworked sample app. The library package is `com.tetash.pdfviewer`.
+
+## What's new in this fork
+
+* **Smooth scans** – scanned pages no longer turn blocky when zoomed. PDFium enlarges images marked
+  `/Interpolate false` (common in scanned books) pixel by pixel; scanned pages are now detected, rendered once at
+  the scan's own resolution and enlarged with bicubic interpolation, like pdf.js. On by default, turn off with
+  `pdfView.useSmoothScans(false)`. Normal text PDFs are unchanged.
+* `pdfView.enableSharpening(true)` – optional contrast filter (whiter paper, darker text) for faded scans.
+* Small native add-on built with NDK 29 and 16 KB page alignment (Google Play requirement).
+* Consumer ProGuard/R8 rules included.
+* Sample app: go to page, password prompt for protected PDFs, working file picker on Android 13+, page and file
+  kept on rotation and after the app is killed, edge-to-edge layout for Android 15+.
+
+### Build the library
+
+```bash
+./gradlew :android-pdf-viewer:assembleRelease
+```
+
+The AAR is written to `android-pdf-viewer/build/outputs/aar/`. Building needs JDK 17 and NDK 29.0.14206865.
+
+---
+
 
 # Change of ownership and looking for contributors!
 
@@ -84,7 +111,7 @@ If you are using ProGuard, add following rule to proguard config file:
 ## Include PDFView in your layout
 
 ``` xml
-<com.github.barteksc.pdfviewer.PDFView
+<com.tetash.pdfviewer.PDFView
         android:id="@+id/pdfView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
@@ -156,12 +183,12 @@ There is default implementation shipped with AndroidPdfViewer, and you can use i
 By using constructor with second argument (`new DefaultScrollHandle(this, true)`), handle can be placed left or top.
 
 You can also create custom scroll handles, just implement **ScrollHandle** interface.
-All methods are documented as Javadoc comments on interface [source](https://github.com/barteksc/AndroidPdfViewer/tree/master/android-pdf-viewer/src/main/java/com/github/barteksc/pdfviewer/scroll/ScrollHandle.java).
+All methods are documented as Javadoc comments on interface [source](https://github.com/tetash75-dev/AndroidPdfViewer/tree/master/android-pdf-viewer/src/main/java/com/tetash/pdfviewer/scroll/ScrollHandle.java).
 
 ## Document sources
 Version 2.3.0 introduced _document sources_, which are just providers for PDF documents.
 Every provider implements **DocumentSource** interface.
-Predefined providers are available in **com.github.barteksc.pdfviewer.source** package and can be used as
+Predefined providers are available in **com.tetash.pdfviewer.source** package and can be used as
 samples for creating custom ones.
 
 Predefined providers can be used with shorthand methods:
@@ -180,7 +207,7 @@ is used and clicking on link that references page in same document causes jump t
 and clicking on link that targets some URI causes opening it in default application.
 
 You can also create custom link handlers, just implement **LinkHandler** interface and set it using
-`Configurator#linkHandler(LinkHandler)` method. Take a look at [DefaultLinkHandler](https://github.com/barteksc/AndroidPdfViewer/tree/master/android-pdf-viewer/src/main/java/com/github/barteksc/pdfviewer/link/DefaultLinkHandler.java)
+`Configurator#linkHandler(LinkHandler)` method. Take a look at [DefaultLinkHandler](https://github.com/tetash75-dev/AndroidPdfViewer/tree/master/android-pdf-viewer/src/main/java/com/tetash/pdfviewer/link/DefaultLinkHandler.java)
 source to implement custom behavior.
 
 ## Pages fit policy

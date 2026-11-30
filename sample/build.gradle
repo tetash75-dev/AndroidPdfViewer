@@ -13,7 +13,7 @@ repositories {
 apply plugin: 'com.android.application'
 
 android {
-    namespace 'com.github.barteksc.sample'
+    namespace 'com.tetash.pdfviewer.sample'
     compileSdkVersion 36
 
     defaultConfig {
