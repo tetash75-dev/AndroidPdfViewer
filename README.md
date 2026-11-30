@@ -17,10 +17,11 @@ a reworked sample app. The library package is `com.tetash.pdfviewer`.
 
 ### Use in your app
 
-Add JitPack to `settings.gradle`:
+**1. `settings.gradle`: add JitPack**
 
 ```groovy
 dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
         mavenCentral()
@@ -29,7 +30,7 @@ dependencyResolutionManagement {
 }
 ```
 
-and the library to `app/build.gradle`:
+**2. `app/build.gradle`: add the library**, then *Sync Now*. The PDFium engine is downloaded automatically.
 
 ```groovy
 dependencies {
@@ -37,7 +38,7 @@ dependencies {
 }
 ```
 
-The PDFium engine is pulled in automatically. Prebuilt files are in [releases/1.0.0](releases/1.0.0): `android-pdf-viewer-1.0.0-full.aar` contains the PDFium engine too, so an app needs only that one file (see HOW-TO-USE.txt there). Rebuild it with `./gradlew :android-pdf-viewer:fullAar`.
+**3. Layout: add the viewer**
 
 ```xml
 <com.tetash.pdfviewer.PDFView
@@ -45,6 +46,84 @@ The PDFium engine is pulled in automatically. Prebuilt files are in [releases/1.
     android:layout_width="match_parent"
     android:layout_height="match_parent" />
 ```
+
+**4. Activity: open a PDF**
+
+```java
+import com.tetash.pdfviewer.PDFView;
+import com.tetash.pdfviewer.scroll.DefaultScrollHandle;
+
+PDFView pdfView = findViewById(R.id.pdfView);
+pdfView.fromAsset("book.pdf")                 // a PDF in app/src/main/assets/
+        .scrollHandle(new DefaultScrollHandle(this))
+        .load();
+```
+
+Other sources:
+
+```java
+pdfView.fromUri(uri).load();                          // file picked by the user
+pdfView.fromFile(file).load();                        // a downloaded file
+pdfView.fromAsset("x.pdf").password("1234").load();   // password protected PDF
+```
+
+Useful calls:
+
+```java
+pdfView.jumpTo(9);                // go to page 10
+pdfView.getCurrentPage();         // current page, starting at 0
+pdfView.getPageCount();           // number of pages
+pdfView.useSmoothScans(true);     // on by default: smooth zoom for scanned books
+```
+
+**5. Release build (optional)**
+
+```groovy
+buildTypes {
+    release {
+        minifyEnabled true
+        shrinkResources true
+        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+    }
+}
+```
+
+No R8/ProGuard rules are needed, they come with the library. You also do not need to add PDFium
+yourself, and no internet permission is needed for local PDFs.
+
+To keep APKs small, publish an App Bundle (`./gradlew bundleRelease`) on Google Play, so each phone only
+downloads its own native libraries, or limit the ABIs with `ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }`.
+
+#### Without internet: use the `.aar` file
+
+Prebuilt files are in [releases/1.0.0](releases/1.0.0). Copy `android-pdf-viewer-1.0.0-full.aar` (library
+plus PDFium engine) into `app/libs/`, then:
+
+```groovy
+dependencies {
+    implementation files('libs/android-pdf-viewer-1.0.0-full.aar')
+    implementation 'androidx.core:core:1.17.0'
+}
+```
+
+Do not add `pdfium-android` as well. [HOW-TO-USE.txt](releases/1.0.0/HOW-TO-USE.txt) also covers the
+small `.aar` without the engine. Rebuild the full AAR with `./gradlew :android-pdf-viewer:fullAar`.
+
+#### Go to page dialog and password prompt
+
+These are not part of the library. Ready-made versions are in the sample app,
+[PDFViewActivity.java](sample/src/main/java/com/tetash/pdfviewer/sample/PDFViewActivity.java), built
+on `jumpTo()` and `password()`.
+
+#### বাংলায় সংক্ষেপে
+
+1. `settings.gradle`-এ JitPack লাইন যোগ করুন।
+2. `app/build.gradle`-এ `implementation 'com.github.tetash75-dev:AndroidPdfViewer:v1.0.0'` লিখে Sync করুন।
+3. লেআউটে `<com.tetash.pdfviewer.PDFView … />` রাখুন।
+4. কোডে `pdfView.fromAsset("book.pdf").load();` লিখুন।
+
+PDF ইঞ্জিন নিজে থেকেই ডাউনলোড হয়, আলাদা কিছু যোগ করতে হবে না। ইন্টারনেট ছাড়া ব্যবহার করতে চাইলে
+`releases/1.0.0` থেকে `-full.aar` ফাইলটা `app/libs/`-এ রাখুন।
 
 ### Build the library
 
