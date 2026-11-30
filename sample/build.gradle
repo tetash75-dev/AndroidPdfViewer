@@ -13,23 +13,23 @@ repositories {
 apply plugin: 'com.android.application'
 
 android {
-    namespace 'com.tetash.pdfviewer.sample'
-    compileSdkVersion 36
+    namespace = 'com.tetash.pdfviewer.sample'
+    compileSdk = 36
 
     defaultConfig {
-        minSdkVersion 21
-        targetSdkVersion 36
-        versionCode 3
-        versionName "3.0.0"
+        minSdk = 21
+        targetSdk = 36
+        versionCode = 3
+        versionName = "3.0.0"
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     buildFeatures {
-        buildConfig true
+        buildConfig = true
     }
     
     packagingOptions {
@@ -41,12 +41,12 @@ android {
         
         // 16 KB page size support configuration
         jniLibs {
-            useLegacyPackaging true  // Use compressed shared libraries to avoid 16 KB alignment issues
+            useLegacyPackaging = true  // Use compressed shared libraries to avoid 16 KB alignment issues
         }
     }
 
     // Enable 16 KB page size support for native libraries
-    ndkVersion "28.0.12433566"  // Use NDK r28+ for 16 KB support
+    ndkVersion = "29.0.14206865"  // Use NDK r28+ for 16 KB support
 
 }
 

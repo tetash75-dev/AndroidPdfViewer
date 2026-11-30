@@ -24,18 +24,18 @@ ext {
 }
 
 android {
-    namespace 'com.tetash.pdfviewer'
-    compileSdkVersion 36
+    namespace = 'com.tetash.pdfviewer'
+    compileSdk = 36
 
     defaultConfig {
-        minSdkVersion 21
-        targetSdkVersion 36
+        minSdk = 21
+        targetSdk = 36
         consumerProguardFiles 'consumer-rules.pro'
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     // Configure packaging for 16 KB page size compatibility.
@@ -44,23 +44,23 @@ android {
         jniLibs {
             // Setting to false ensures native libraries are stored uncompressed and aligned.
             // This is the default for AGP 3.6+ but explicitly set for clarity.
-            useLegacyPackaging false
+            useLegacyPackaging = false
         }
     }
 
     // Enable 16 KB page size support for native libraries
-    ndkVersion "29.0.14206865"  // Use NDK r28+ for 16 KB support
+    ndkVersion = "29.0.14206865"  // Use NDK r28+ for 16 KB support
 
     externalNativeBuild {
         cmake {
-            path "src/main/cpp/CMakeLists.txt"
-            version "3.22.1"
+            path = "src/main/cpp/CMakeLists.txt"
+            version = "3.22.1"
         }
     }
 
     // Disable lint for now to focus on 16 KB compatibility
     lint {
-        abortOnError false
+        abortOnError = false
     }
 
 }
