@@ -2,4 +2,13 @@
     <string name="app_name">AndroidPdfViewer demo</string>
     <string name="pick_file">Pick file</string>
     <string name="toast_pick_file_error">Unable to pick file. Check status of file manager.</string>
+    <string name="go_to_page">Go to page</string>
+    <string name="go_to_page_hint">1 – %d</string>
+    <string name="go">Go</string>
+    <string name="toast_load_error">Cannot open this PDF</string>
+    <string name="password_title">Password protected PDF</string>
+    <string name="password_hint">Password</string>
+    <string name="password_wrong">Wrong password, try again</string>
+    <string name="open">Open</string>
+    <string name="toast_invalid_page">Enter a page number from 1 to %d</string>
 </resources>
