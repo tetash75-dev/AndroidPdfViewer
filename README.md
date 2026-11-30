@@ -17,13 +17,27 @@ a reworked sample app. The library package is `com.tetash.pdfviewer`.
 
 ### Use in your app
 
+Add JitPack to `settings.gradle`:
+
 ```groovy
-dependencies {
-    implementation 'io.github.tetash75-dev:android-pdf-viewer:1.0.0'
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+    }
 }
 ```
 
-Available from Maven Central (`mavenCentral()` in your repositories) once version 1.0.0 is released.
+and the library to `app/build.gradle`:
+
+```groovy
+dependencies {
+    implementation 'com.github.tetash75-dev:AndroidPdfViewer:v1.0.0'
+}
+```
+
+The PDFium engine is pulled in automatically. A prebuilt `.aar` is also in [releases/1.0.0](releases/1.0.0).
 
 ```xml
 <com.tetash.pdfviewer.PDFView
