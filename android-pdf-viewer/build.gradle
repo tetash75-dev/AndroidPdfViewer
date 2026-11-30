@@ -1,23 +1,22 @@
 apply plugin: 'com.android.library'
+apply plugin: 'com.vanniktech.maven.publish'
 
 ext {
-    bintrayRepo = 'maven'
-    bintrayName = 'android-pdf-viewer'
-
-    publishedGroupId = 'com.tetash'
+    // Maven Central coordinates; io.github.<user> is verified through the GitHub account
+    publishedGroupId = 'io.github.tetash75-dev'
     libraryName = 'AndroidPdfViewer'
     artifact = 'android-pdf-viewer'
 
-    libraryDescription = 'Android view for displaying PDFs rendered with PdfiumAndroid'
+    libraryDescription = 'Android PDF viewer library with smooth zooming for scanned books (fork of AndroidPdfViewer)'
 
     siteUrl = 'https://github.com/tetash75-dev/AndroidPdfViewer'
     gitUrl = 'https://github.com/tetash75-dev/AndroidPdfViewer.git'
 
-    libraryVersion = '3.2.0-beta.1'
+    libraryVersion = '1.0.0'
 
-    developerId = 'barteksc'
-    developerName = 'Bartosz Schiller'
-    developerEmail = 'barteksch@boo.pl'
+    developerId = 'tetash75-dev'
+    developerName = 'tetash'
+    developerEmail = 'tetash75@gmail.com'
 
     licenseName = 'The Apache Software License, Version 2.0'
     licenseUrl = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
@@ -71,3 +70,46 @@ dependencies {
     api 'io.github.oothp:pdfium-android:1.9.5-beta01'
 }
 
+
+mavenPublishing {
+    publishToMavenCentral()
+    // signing needs a GPG key in ~/.gradle/gradle.properties, local test publishing works without it
+    if (project.hasProperty('signingInMemoryKey') || project.hasProperty('signing.keyId')) {
+        signAllPublications()
+    }
+
+    coordinates(publishedGroupId, artifact, libraryVersion)
+
+    pom {
+        name = libraryName
+        description = libraryDescription
+        inceptionYear = '2016'
+        url = siteUrl
+        licenses {
+            license {
+                name = licenseName
+                url = licenseUrl
+                distribution = licenseUrl
+            }
+        }
+        developers {
+            developer {
+                id = developerId
+                name = developerName
+                email = developerEmail
+                url = 'https://github.com/tetash75-dev'
+            }
+            developer {
+                id = 'barteksc'
+                name = 'Bartosz Schiller'
+                roles = ['original author']
+                url = 'https://github.com/barteksc'
+            }
+        }
+        scm {
+            url = siteUrl
+            connection = 'scm:git:' + gitUrl
+            developerConnection = 'scm:git:ssh://git@github.com/tetash75-dev/AndroidPdfViewer.git'
+        }
+    }
+}

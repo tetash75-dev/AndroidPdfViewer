@@ -15,6 +15,23 @@ a reworked sample app. The library package is `com.tetash.pdfviewer`.
 * Sample app: go to page, password prompt for protected PDFs, working file picker on Android 13+, page and file
   kept on rotation and after the app is killed, edge-to-edge layout for Android 15+.
 
+### Use in your app
+
+```groovy
+dependencies {
+    implementation 'io.github.tetash75-dev:android-pdf-viewer:1.0.0'
+}
+```
+
+Available from Maven Central (`mavenCentral()` in your repositories) once version 1.0.0 is released.
+
+```xml
+<com.tetash.pdfviewer.PDFView
+    android:id="@+id/pdfView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
+```
+
 ### Build the library
 
 ```bash
@@ -22,6 +39,7 @@ a reworked sample app. The library package is `com.tetash.pdfviewer`.
 ```
 
 The AAR is written to `android-pdf-viewer/build/outputs/aar/`. Building needs JDK 17 and NDK 29.0.14206865.
+`./gradlew :android-pdf-viewer:publishToMavenLocal` installs it in your local Maven repository for testing.
 
 ---
 
