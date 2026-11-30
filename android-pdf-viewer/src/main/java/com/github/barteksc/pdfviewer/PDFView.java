@@ -204,6 +204,16 @@ public class PDFView extends RelativeLayout {
      */
     private boolean bestQuality = false;
 
+    /** Sharpen and clean up rendered bitmaps, useful for low-resolution scans */
+    private boolean sharpeningEnabled = false;
+
+    /**
+     * When zoomed past the resolution of a scanned page, render the page once at the scan's own
+     * resolution and enlarge it with bicubic interpolation, instead of letting PDFium enlarge
+     * the image into blocky pixels
+     */
+    private boolean smoothScans = true;
+
     /**
      * True if annotations should be rendered
      * False otherwise
@@ -1177,6 +1187,22 @@ public class PDFView extends RelativeLayout {
 
     public boolean isBestQuality() {
         return bestQuality;
+    }
+
+    public void enableSharpening(boolean sharpeningEnabled) {
+        this.sharpeningEnabled = sharpeningEnabled;
+    }
+
+    public boolean isSharpeningEnabled() {
+        return sharpeningEnabled;
+    }
+
+    public void useSmoothScans(boolean smoothScans) {
+        this.smoothScans = smoothScans;
+    }
+
+    public boolean isSmoothScans() {
+        return smoothScans;
     }
 
     public boolean isSwipeVertical() {

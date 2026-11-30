@@ -18,6 +18,7 @@ package com.github.barteksc.pdfviewer;
 import android.graphics.Bitmap;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.util.SparseArray;
 import android.util.SparseBooleanArray;
 
 import com.github.barteksc.pdfviewer.exception.PageRenderingException;
@@ -25,6 +26,7 @@ import com.github.barteksc.pdfviewer.util.FitPolicy;
 import com.github.barteksc.pdfviewer.util.PageSizeCalculator;
 import com.shockwave.pdfium.PdfDocument;
 import com.shockwave.pdfium.PdfiumCore;
+import com.shockwave.pdfium.PdfiumExt;
 import com.shockwave.pdfium.util.Size;
 import com.shockwave.pdfium.util.SizeF;
 
@@ -34,6 +36,15 @@ import java.util.List;
 class PdfFile {
 
     private static final Object lock = new Object();
+    /** Minimum share of the page area an image must cover for the page to count as a scan */
+    private static final float SCAN_MIN_COVERAGE = 0.5f;
+    /**
+     * Maximum share of the page area visible text may cover on a scan. Allows watermarks and
+     * captions, but not real text over a photo, which would lose sharpness.
+     */
+    private static final float SCAN_MAX_TEXT_COVERAGE = 0.05f;
+    /** Maximum number of vector drawing objects on a scan */
+    private static final int SCAN_MAX_PATHS = 100;
     private PdfDocument pdfDocument;
     private PdfiumCore pdfiumCore;
     private int pagesCount = 0;
@@ -43,6 +54,8 @@ class PdfFile {
     private List<SizeF> pageSizes = new ArrayList<>();
     /** Opened pages with indicator whether opening was successful */
     private SparseBooleanArray openedPages = new SparseBooleanArray();
+    /** Per page {image pixels per point, page width in points}, or an empty array if not a scan */
+    private final SparseArray<float[]> scanInfos = new SparseArray<>();
     /** Page with maximum width */
     private Size originalMaxWidthPageSize = new Size(0, 0);
     /** Page with maximum height */
@@ -282,6 +295,29 @@ class PdfFile {
                 }
             }
             return false;
+        }
+    }
+
+    /**
+     * Detects pages that are mostly a single image, like scanned documents. Page must be opened.
+     *
+     * @return {image pixels per PDF point, page width in points}, or null if the page is not a scan
+     */
+    public float[] getScanInfo(int pageIndex) {
+        synchronized (scanInfos) {
+            float[] info = scanInfos.get(pageIndex);
+            if (info == null) {
+                int docPage = documentPage(pageIndex);
+                float[] content = docPage < 0 ? null : PdfiumExt.getPageContentInfo(pdfDocument, docPage);
+                if (content != null && content[0] >= SCAN_MIN_COVERAGE && content[1] > 0
+                        && content[4] <= SCAN_MAX_TEXT_COVERAGE && content[5] <= SCAN_MAX_PATHS) {
+                    info = new float[]{content[1], content[2]};
+                } else {
+                    info = new float[0];
+                }
+                scanInfos.put(pageIndex, info);
+            }
+            return info.length > 0 ? info : null;
         }
     }
 

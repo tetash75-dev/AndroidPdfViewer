@@ -28,3 +28,7 @@ local.properties
 .gradle
 
 .DS_Store
+.cxx/
+
+# Local test books (copyrighted, too large for GitHub)
+sample/src/main/assets/biology_1st_paper.pdf
