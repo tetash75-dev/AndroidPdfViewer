@@ -1,0 +1,32 @@
+AndroidPdfViewer 1.0.0 (com.tetash.pdfviewer)
+https://github.com/tetash75-dev/AndroidPdfViewer
+
+1. Copy android-pdf-viewer-1.0.0.aar into your app's app/libs/ folder.
+
+2. In app/build.gradle:
+
+   dependencies {
+       implementation files('libs/android-pdf-viewer-1.0.0.aar')
+
+       // a local .aar does not bring its dependencies, add them too
+       implementation 'io.github.oothp:pdfium-android:1.9.5-beta01'
+       implementation 'androidx.core:core:1.17.0'
+   }
+
+3. In your layout:
+
+   <com.tetash.pdfviewer.PDFView
+       android:id="@+id/pdfView"
+       android:layout_width="match_parent"
+       android:layout_height="match_parent" />
+
+4. In your code:
+
+   pdfView.fromAsset("book.pdf").load();        // or fromUri(uri), fromFile(file)
+   pdfView.useSmoothScans(true);                // default: smooth zoom for scanned books
+
+Notes
+- Works only in app modules, not inside another library module.
+- Smooth scans, 16 KB page alignment and R8/ProGuard rules are built in.
+- android-pdf-viewer-1.0.0-sources.jar: in Android Studio, open a library class and
+  use "Choose Sources..." to see the code and docs.
