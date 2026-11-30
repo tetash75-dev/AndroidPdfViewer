@@ -1,7 +1,8 @@
 # Android PdfViewer (tetash75-dev fork)
 
 A fork of [AndroidPdfViewer](https://github.com/DImuthuUpe/AndroidPdfViewer) with sharper scanned books and
-a reworked sample app. The library package is `com.tetash.pdfviewer`.
+a reworked sample app. The library keeps the original package `com.github.barteksc.pdfviewer`, so it can
+replace the original library without code changes. (Version 1.0.0 used `com.tetash.pdfviewer`.)
 
 ## What's new in this fork
 
@@ -34,14 +35,14 @@ dependencyResolutionManagement {
 
 ```groovy
 dependencies {
-    implementation 'com.github.tetash75-dev:AndroidPdfViewer:v1.0.0'
+    implementation 'com.github.tetash75-dev:AndroidPdfViewer:v1.1.0'
 }
 ```
 
 **3. Layout: add the viewer**
 
 ```xml
-<com.tetash.pdfviewer.PDFView
+<com.github.barteksc.pdfviewer.PDFView
     android:id="@+id/pdfView"
     android:layout_width="match_parent"
     android:layout_height="match_parent" />
@@ -50,8 +51,8 @@ dependencies {
 **4. Activity: open a PDF**
 
 ```java
-import com.tetash.pdfviewer.PDFView;
-import com.tetash.pdfviewer.scroll.DefaultScrollHandle;
+import com.github.barteksc.pdfviewer.PDFView;
+import com.github.barteksc.pdfviewer.scroll.DefaultScrollHandle;
 
 PDFView pdfView = findViewById(R.id.pdfView);
 pdfView.fromAsset("book.pdf")                 // a PDF in app/src/main/assets/
@@ -96,34 +97,34 @@ downloads its own native libraries, or limit the ABIs with `ndk { abiFilters 'ar
 
 #### Without internet: use the `.aar` file
 
-Prebuilt files are in [releases/1.0.0](releases/1.0.0). Copy `android-pdf-viewer-1.0.0-full.aar` (library
+Prebuilt files are in [releases/1.1.0](releases/1.1.0). Copy `android-pdf-viewer-1.1.0-full.aar` (library
 plus PDFium engine) into `app/libs/`, then:
 
 ```groovy
 dependencies {
-    implementation files('libs/android-pdf-viewer-1.0.0-full.aar')
+    implementation files('libs/android-pdf-viewer-1.1.0-full.aar')
     implementation 'androidx.core:core:1.17.0'
 }
 ```
 
-Do not add `pdfium-android` as well. [HOW-TO-USE.txt](releases/1.0.0/HOW-TO-USE.txt) also covers the
+Do not add `pdfium-android` as well. [HOW-TO-USE.txt](releases/1.1.0/HOW-TO-USE.txt) also covers the
 small `.aar` without the engine. Rebuild the full AAR with `./gradlew :android-pdf-viewer:fullAar`.
 
 #### Go to page dialog and password prompt
 
 These are not part of the library. Ready-made versions are in the sample app,
-[PDFViewActivity.java](sample/src/main/java/com/tetash/pdfviewer/sample/PDFViewActivity.java), built
+[PDFViewActivity.java](sample/src/main/java/com/github/barteksc/sample/PDFViewActivity.java), built
 on `jumpTo()` and `password()`.
 
 #### বাংলায় সংক্ষেপে
 
 1. `settings.gradle`-এ JitPack লাইন যোগ করুন।
-2. `app/build.gradle`-এ `implementation 'com.github.tetash75-dev:AndroidPdfViewer:v1.0.0'` লিখে Sync করুন।
-3. লেআউটে `<com.tetash.pdfviewer.PDFView … />` রাখুন।
+2. `app/build.gradle`-এ `implementation 'com.github.tetash75-dev:AndroidPdfViewer:v1.1.0'` লিখে Sync করুন।
+3. লেআউটে `<com.github.barteksc.pdfviewer.PDFView … />` রাখুন।
 4. কোডে `pdfView.fromAsset("book.pdf").load();` লিখুন।
 
 PDF ইঞ্জিন নিজে থেকেই ডাউনলোড হয়, আলাদা কিছু যোগ করতে হবে না। ইন্টারনেট ছাড়া ব্যবহার করতে চাইলে
-`releases/1.0.0` থেকে `-full.aar` ফাইলটা `app/libs/`-এ রাখুন।
+`releases/1.1.0` থেকে `-full.aar` ফাইলটা `app/libs/`-এ রাখুন।
 
 ### Build the library
 
@@ -222,7 +223,7 @@ If you are using ProGuard, add following rule to proguard config file:
 ## Include PDFView in your layout
 
 ``` xml
-<com.tetash.pdfviewer.PDFView
+<com.github.barteksc.pdfviewer.PDFView
         android:id="@+id/pdfView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
@@ -294,12 +295,12 @@ There is default implementation shipped with AndroidPdfViewer, and you can use i
 By using constructor with second argument (`new DefaultScrollHandle(this, true)`), handle can be placed left or top.
 
 You can also create custom scroll handles, just implement **ScrollHandle** interface.
-All methods are documented as Javadoc comments on interface [source](https://github.com/tetash75-dev/AndroidPdfViewer/tree/master/android-pdf-viewer/src/main/java/com/tetash/pdfviewer/scroll/ScrollHandle.java).
+All methods are documented as Javadoc comments on interface [source](https://github.com/tetash75-dev/AndroidPdfViewer/tree/master/android-pdf-viewer/src/main/java/com/github/barteksc/pdfviewer/scroll/ScrollHandle.java).
 
 ## Document sources
 Version 2.3.0 introduced _document sources_, which are just providers for PDF documents.
 Every provider implements **DocumentSource** interface.
-Predefined providers are available in **com.tetash.pdfviewer.source** package and can be used as
+Predefined providers are available in **com.github.barteksc.pdfviewer.source** package and can be used as
 samples for creating custom ones.
 
 Predefined providers can be used with shorthand methods:
@@ -318,7 +319,7 @@ is used and clicking on link that references page in same document causes jump t
 and clicking on link that targets some URI causes opening it in default application.
 
 You can also create custom link handlers, just implement **LinkHandler** interface and set it using
-`Configurator#linkHandler(LinkHandler)` method. Take a look at [DefaultLinkHandler](https://github.com/tetash75-dev/AndroidPdfViewer/tree/master/android-pdf-viewer/src/main/java/com/tetash/pdfviewer/link/DefaultLinkHandler.java)
+`Configurator#linkHandler(LinkHandler)` method. Take a look at [DefaultLinkHandler](https://github.com/tetash75-dev/AndroidPdfViewer/tree/master/android-pdf-viewer/src/main/java/com/github/barteksc/pdfviewer/link/DefaultLinkHandler.java)
 source to implement custom behavior.
 
 ## Pages fit policy

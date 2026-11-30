@@ -1,0 +1,62 @@
+AndroidPdfViewer 1.1.0 (com.github.barteksc.pdfviewer)
+https://github.com/tetash75-dev/AndroidPdfViewer
+
+Two files, pick ONE:
+
+  android-pdf-viewer-1.1.0-full.aar   (13 MB)  library + PDFium engine, nothing else to add
+  android-pdf-viewer-1.1.0.aar        (93 KB)  library only, add the engine yourself
+
+---------------------------------------------------------------
+A) FULL AAR (easiest)
+
+1. Copy android-pdf-viewer-1.1.0-full.aar into your app's app/libs/ folder.
+2. In app/build.gradle:
+
+   dependencies {
+       implementation files('libs/android-pdf-viewer-1.1.0-full.aar')
+       implementation 'androidx.core:core:1.17.0'   // most apps already have it
+   }
+
+   Do NOT also add io.github.oothp:pdfium-android (duplicate classes).
+
+   If the build fails with "2 files found with path 'lib/.../libc++_shared.so'"
+   (another library also ships it), add inside android { }:
+
+       packaging {
+           jniLibs {
+               pickFirsts += ['**/libc++_shared.so']
+           }
+       }
+
+---------------------------------------------------------------
+B) SMALL AAR
+
+1. Copy android-pdf-viewer-1.1.0.aar into app/libs/.
+2. In app/build.gradle:
+
+   dependencies {
+       implementation files('libs/android-pdf-viewer-1.1.0.aar')
+       implementation 'io.github.oothp:pdfium-android:1.9.5-beta01'
+       implementation 'androidx.core:core:1.17.0'
+   }
+
+---------------------------------------------------------------
+Layout:
+
+   <com.github.barteksc.pdfviewer.PDFView
+       android:id="@+id/pdfView"
+       android:layout_width="match_parent"
+       android:layout_height="match_parent" />
+
+Code:
+
+   pdfView.fromAsset("book.pdf").load();        // or fromUri(uri), fromFile(file)
+   pdfView.jumpTo(9);                           // go to page 10
+   pdfView.fromUri(uri).password("...").load(); // password protected PDF
+   pdfView.useSmoothScans(true);                // default: smooth zoom for scanned books
+
+Notes
+- Works in app modules, not inside another library module.
+- 16 KB page alignment (Google Play) and R8/ProGuard rules are built in.
+- android-pdf-viewer-1.1.0-sources.jar: source code for Android Studio ("Choose Sources...").
+- PDFium engine: PdfiumAndroid (Apache 2.0) and PDFium (BSD), bundled in the full AAR.

@@ -12,7 +12,7 @@ ext {
     siteUrl = 'https://github.com/tetash75-dev/AndroidPdfViewer'
     gitUrl = 'https://github.com/tetash75-dev/AndroidPdfViewer.git'
 
-    libraryVersion = '1.0.0'
+    libraryVersion = '1.1.0'
 
     developerId = 'tetash75-dev'
     developerName = 'tetash'
@@ -24,7 +24,7 @@ ext {
 }
 
 android {
-    namespace = 'com.tetash.pdfviewer'
+    namespace = 'com.github.barteksc.pdfviewer'
     compileSdk = 36
 
     defaultConfig {
