@@ -37,7 +37,7 @@ dependencies {
 }
 ```
 
-The PDFium engine is pulled in automatically. A prebuilt `.aar` is also in [releases/1.0.0](releases/1.0.0).
+The PDFium engine is pulled in automatically. Prebuilt files are in [releases/1.0.0](releases/1.0.0): `android-pdf-viewer-1.0.0-full.aar` contains the PDFium engine too, so an app needs only that one file (see HOW-TO-USE.txt there). Rebuild it with `./gradlew :android-pdf-viewer:fullAar`.
 
 ```xml
 <com.tetash.pdfviewer.PDFView

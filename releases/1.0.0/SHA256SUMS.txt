@@ -1,2 +1,3 @@
 43db193a5899c22dd6144dd0a82fa9ba672aaca7d97156d8ee7fbe96b1c2ac5c  android-pdf-viewer-1.0.0.aar
+f1c573ae5ebefe2e46ec02ae1cb71a4e08f7361fc60a0f79db1b514ae9f48dd7  android-pdf-viewer-1.0.0-full.aar
 610f47c1bd3763560dbf92d47fc4a9f79b532d20723c7ec84b649cdb04138497  android-pdf-viewer-1.0.0-sources.jar

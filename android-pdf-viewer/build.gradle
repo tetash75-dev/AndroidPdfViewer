@@ -65,9 +65,42 @@ android {
 
 }
 
+configurations {
+    bundledPdfium
+}
+
 dependencies {
     implementation 'androidx.core:core:1.17.0'
     api 'io.github.oothp:pdfium-android:1.9.5-beta01'
+    bundledPdfium 'io.github.oothp:pdfium-android:1.9.5-beta01@aar'
+}
+
+// Full AAR: this library plus the PDFium engine (classes and native libraries) in one file,
+// for apps that add the library as a local .aar without the pdfium-android dependency.
+// Build with: ./gradlew :android-pdf-viewer:fullAar
+def releaseAar = layout.buildDirectory.file('outputs/aar/android-pdf-viewer-release.aar')
+
+def fullAarClasses = tasks.register('fullAarClasses', Jar) {
+    dependsOn 'bundleReleaseAar'
+    archiveFileName = 'classes.jar'
+    destinationDirectory = layout.buildDirectory.dir('intermediates/fullAar')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from { zipTree(zipTree(releaseAar).matching { include 'classes.jar' }.singleFile) }
+    from { zipTree(zipTree(configurations.bundledPdfium.singleFile).matching { include 'classes.jar' }.singleFile) }
+}
+
+tasks.register('fullAar', Zip) {
+    dependsOn fullAarClasses
+    archiveFileName = "android-pdf-viewer-${libraryVersion}-full.aar"
+    destinationDirectory = layout.buildDirectory.dir('outputs/aar')
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    from { zipTree(releaseAar) } {
+        exclude 'classes.jar'
+    }
+    from { zipTree(configurations.bundledPdfium.singleFile) } {
+        include 'jni/**'
+    }
+    from fullAarClasses
 }
 
 
